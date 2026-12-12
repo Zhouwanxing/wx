@@ -146,6 +146,11 @@
 
 <div class="sticky-actions">
     <div class="actions">
+        <button onclick="seekBy(30)">快进30s</button>
+        <button onclick="seekBy(60)">快进60s</button>
+        <button onclick="seekBy(100)">快进100s</button>
+    </div>
+    <div class="actions" style="margin-top: 8px;">
         <button onclick="mOne()">降级</button>
         <button onclick="changePlayMode()">切换播放源</button>
         <button onclick="openInXx()">官网打开</button>
@@ -155,11 +160,9 @@
         <button onclick="randomMp4('_blank',true)">随机(新窗口)</button>
         <button onclick="randomMp4('_self',true)">随机(当前窗口)</button>
     </div>
-    <div class="actions row3" style="margin-top: 8px;">
-        <button onclick="addOne()">+1</button>
-    </div>
-    <div class="actions row2" style="margin-top: 8px;">
+    <div class="actions" style="margin-top: 8px;">
         <button onclick="clearMarkers()">清除标记</button>
+        <button onclick="addOne()">+1</button>
         <button onclick="addMarker()">添加标记</button>
     </div>
 </div>
@@ -235,6 +238,19 @@
             return h + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
         }
         return m + ":" + String(s).padStart(2, "0");
+    }
+
+    function seekBy(delta) {
+        const videoElement = document.getElementById("myVideo");
+        let time = (videoElement.currentTime || 0) + delta;
+        if (time < 0) {
+            time = 0;
+        }
+        const duration = videoElement.duration;
+        if (isFinite(duration) && duration > 0 && time >= duration) {
+            time = Math.max(0, duration - 0.25);
+        }
+        seekToTime(time);
     }
 
     function seekToTime(time) {
