@@ -65,6 +65,12 @@
                 </div>
             </div>
 
+            <!-- 验证器：登录后可看、可复制 mfa2 验证码 -->
+            <button class="logout-btn" @click="toGold('mfa2')">
+                <span class="icon">🔐</span>
+                <span class="text">验证器</span>
+            </button>
+
             <!-- 退出按钮 -->
             <button class="logout-btn" @click="loginOut">
                 <span class="icon">🚪</span>

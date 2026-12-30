@@ -64,6 +64,10 @@ const routes = [
         path: "/fdjsq",
         component: () => import("../components/FangDaiCalc.vue"),
     },
+    {
+        path: "/mfa2",
+        component: () => import("../components/Mfa.vue"),
+    },
 ];
 
 // 创建路由

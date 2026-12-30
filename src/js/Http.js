@@ -9,7 +9,7 @@ export default {
             tokenValue: localStorage.getItem("tokenValue")
         };
     },
-    sendGet: function (path, callback, isNotShowLoading) {
+    sendGet: function (path, callback, isNotShowLoading, timeout = 5000) {
         let tokenName = localStorage.getItem("tokenName"), tokenValue = localStorage.getItem("tokenValue");
         /*if (tokenName && tokenValue) {
             axios.defaults.headers.common[tokenName] = tokenValue;
@@ -18,7 +18,7 @@ export default {
             document.getElementById("loading-indicator-id").style.display = "block";
         }
         axios.get((this.currentHost || import.meta.env.VITE_BASE_URL) + path, {
-            timeout: 5000,
+            timeout: timeout,
             headers: {[tokenName]: tokenValue}
         }).then((response) => {
             if (!isNotShowLoading) {
