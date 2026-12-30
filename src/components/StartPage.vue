@@ -65,6 +65,12 @@
                 </div>
             </div>
 
+            <!-- 公司：输入内容后跳转服务端返回的地址 -->
+            <button class="logout-btn" @click="toGold('company')">
+                <span class="icon">🏛️</span>
+                <span class="text">公司</span>
+            </button>
+
             <!-- 验证器：登录后可看、可复制 mfa2 验证码 -->
             <button class="logout-btn" @click="toGold('mfa2')">
                 <span class="icon">🔐</span>

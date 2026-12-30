@@ -61,6 +61,10 @@ const routes = [
         component: () => import("../components/CompanyPerson.vue"),
     },
     {
+        path: "/company",
+        component: () => import("../components/Company.vue"),
+    },
+    {
         path: "/fdjsq",
         component: () => import("../components/FangDaiCalc.vue"),
     },
