@@ -43,8 +43,6 @@ export default defineConfig(({command, mode}) => {
                     caller: path.resolve(__dirname, "./caller.html"),
                     // WebRTC 播放端 - MQTT 信令拉流
                     callee: path.resolve(__dirname, "./callee.html"),
-                    // MFA 验证码 - TOTP 动态令牌
-                    mfa: path.resolve(__dirname, "./mfa.html"),
                     // 小区房价趋势分析 - 成交数据可视化
                     f: path.resolve(__dirname, "./f.html"),
                     // 随机点数 - 随机数生成器
